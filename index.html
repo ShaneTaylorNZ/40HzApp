@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>40 Hz Pulse Tone Generator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>40 Hz Pulse Tone Generator</h1>
+      <p>
+        Generates a 1 ms tone burst every 25 ms (40 bursts/second). Frequency is configurable from 200 Hz to 20,000 Hz.
+      </p>
+
+      <section class="controls">
+        <label for="frequency">Tone frequency: <span id="frequencyValue">1000</span> Hz</label>
+        <input id="frequency" type="range" min="200" max="20000" step="1" value="1000" />
+
+        <label for="gain">Output level: <span id="gainValue">30</span>%</label>
+        <input id="gain" type="range" min="0" max="100" step="1" value="30" />
+
+        <div class="buttons">
+          <button id="start">Start</button>
+          <button id="stop" disabled>Stop</button>
+        </div>
+      </section>
+
+      <section class="status">
+        <p><strong>Engine:</strong> <span id="engineStatus">Not running</span></p>
+        <p><strong>Audio sample rate:</strong> <span id="sampleRate">-</span></p>
+        <p><strong>Audio base latency:</strong> <span id="latency">-</span></p>
+      </section>
+
+      <section class="notes">
+        <h2>Bluetooth accuracy notes</h2>
+        <ul>
+          <li>Timing inside the audio stream is sample-accurate via AudioWorklet.</li>
+          <li>Bluetooth adds transport/codec latency and jitter that the browser cannot fully eliminate.</li>
+          <li>For best results: keep this tab focused, use a stable codec/device, and avoid heavy CPU load.</li>
+          <li>Select your Bluetooth speaker as your system output device before pressing Start.</li>
+        </ul>
+      </section>
+    </main>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
